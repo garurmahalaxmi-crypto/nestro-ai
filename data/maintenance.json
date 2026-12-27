@@ -1,0 +1,23 @@
+[
+  {
+    "id": "m1",
+    "appliance": "Washing Machine",
+    "task": "Clean drain pump filter",
+    "interval": "Monthly",
+    "last_done": "2026-12-20"
+  },
+  {
+    "id": "m2",
+    "appliance": "Air Conditioner",
+    "task": "Wash indoor air filters",
+    "interval": "Monthly",
+    "last_done": "2026-11-20"
+  },
+  {
+    "id": "m3",
+    "appliance": "Refrigerator",
+    "task": "Vacuum condenser coils",
+    "interval": "Every 6 months",
+    "last_done": "2026-09-01"
+  }
+]

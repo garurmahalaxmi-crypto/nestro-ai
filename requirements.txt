@@ -1,0 +1,26 @@
+# Core Agentic Framework & LLM Orchestration
+langgraph>=0.2.0
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-google-genai>=2.0.0
+langchain-openai>=0.2.0
+
+# Data Validation & State Management
+pydantic>=2.7.0
+python-dotenv>=1.0.0
+google-generativeai
+# CLI & Interactive Terminal UI
+rich>=13.7.0
+typer>=0.12.0
+
+# Web UI, Google Gemini SDK & Vector Database (RAG)
+streamlit>=1.35.0
+google-generativeai>=0.8.0
+chromadb>=0.5.0
+
+# Web Framework / API (for future UI integration)
+fastapi>=0.110.0
+uvicorn>=0.28.0
+
+# Testing
+pytest>=8.0.0

@@ -1,0 +1,195 @@
+=== GAS STOVE & LPG CYLINDER MANUAL ===
+CRITICAL SAFETY: If you smell gas (rotten egg odor) or hear hissing near the LPG cylinder or regulator: DO NOT turn on/off any electrical switches, DO NOT light a match/lighter, immediately turn off the cylinder regulator knob, open all doors and windows, and evacuate to call your gas agency emergency helpline.
+Common Issues & Fixes:
+- Burner Not Lighting / Weak Flame: Check if the LPG cylinder is empty (check weight or pressure). Ensure the regulator knob is switched ON. Clean food spills or carbon buildup from burner holes using a thin pin or brush.
+- Yellow/Orange Flame (Soot on Vessels): Air-fuel shutter under the stove needs cleaning or adjustment; clean burner ports and dry thoroughly after washing.
+- Auto-Ignition Not Sparking: Check and replace the AA/D battery under the stove, or clean food grease off the white ceramic spark electrode.
+
+=== WASHING MACHINE MANUAL ===
+Common Error Codes & Fixes:
+- 4E / 4C / IE (Water Supply Error): Check if water tap is fully open, inspect inlet hose for kinks, and clean the mesh water inlet filter.
+- 5E / 5C / OE / E2 (Drain Error): Washing machine not draining or humming. Unplug washer, open bottom-front debris filter access door, place a shallow tray, and clean coins, lint, or hairpins from the drain pump filter. Also check drain hose for kinks.
+- UE / UB (Unbalance Error): Washer won't spin. Open door and redistribute heavy or tangled clothes evenly.
+- dE / dE1 / dE2 (Door Lock Error): Washer won't start. Firmly close the door until it clicks and inspect the door latch for dirt or obstruction.
+- Squeaking / Grinding Noise: Manually spin empty drum to check for trapped coins, buttons, or bra wires between inner and outer drum.
+
+=== REFRIGERATOR & FREEZER MANUAL ===
+Common Issues & Fixes:
+- Fridge Warm / Not Cooling: Check temperature dial (set to 3-4°C / 37-38°F). Unplug fridge and vacuum dust/pet hair from rear or bottom condenser coils.
+- Frost Buildup in Freezer: Check door rubber gasket seal using the dollar-bill test (close door on a paper bill and pull; if it slips easily, clean or replace gasket). Also listen for the evaporator fan inside the freezer when pressing the door switch.
+- Water Leaking Inside Fridge: Defrost drain tube at the back wall may be clogged with ice or food debris; flush gently with warm water.
+
+=== MICROWAVE OVEN MANUAL ===
+Common Issues & Fixes:
+- Microwave Runs But Doesn't Heat: Possible magnetron, high-voltage diode, or capacitor issue. WARNING: High-voltage capacitor holds lethal charge even when unplugged—do NOT open the outer casing; call a technician.
+- Turntable Not Rotating: Remove glass plate and roller ring, clean food crumbs underneath, and reseat the coupler.
+- Sparks Inside Cavity: Immediately stop! Remove any metal foil, metallic-rimmed plates, or clean burnt food/grease off the mica waveguide cover inside.
+- Door Won't Close / No Power: Check wall outlet and inspect door latch hooks for stuck debris.
+
+=== MIXER / GRINDER / BLENDER MANUAL ===
+Common Issues & Fixes:
+- Mixer Suddenly Stopped (Dead): Check the red **overload protector reset button** at the bottom of the mixer base. Unplug, wait 2 minutes for the motor to cool, press the reset button, and plug back in.
+- Jar Leaking From Bottom: Blade coupler or rubber gasket inside the jar base is worn; tighten the nut under the jar or replace the rubber washer.
+- Burning Smell / Excessive Smoke: Unplug immediately! Motor winding may be overloaded or jammed; do not run again—have a technician inspect the motor brushes/winding.
+
+=== WATER PURIFIER (RO / UV) MANUAL ===
+Common Issues & Fixes:
+- No Water / Very Slow Flow: Check if inlet water valve is open. Sediment/carbon pre-filter may be clogged and due for replacement (every 6 months).
+- Red / Blinking UV Error Light: UV lamp or power adapter may have failed; check power plug and call service technician for UV lamp replacement.
+- Bad Taste / Odor in Water: Storage tank needs cleaning and RO membrane/post-carbon filter may be expired.
+
+=== INDUCTION COOKTOP MANUAL ===
+Common Error Codes & Fixes:
+- E0 / E1 (No Vessel / Incompatible Pot): Place a flat-bottomed magnetic (stainless steel or cast iron) pan on the center of the glass.
+- E2 / E3 (Overheating / Voltage Error): Unplug for 10 minutes to let the internal cooling fan cool the IGBT; check that bottom air vents are not blocked by cloth or paper.
+- E4 / E5 (Sensor / Circuit Error): Unplug and reset; if persistent, internal thermistor needs technician repair.
+
+=== KITCHEN CHIMNEY / EXHAUST HOOD MANUAL ===
+Common Issues & Fixes:
+- Weak Suction / Oil Dripping: Remove baffle/mesh filters and soak in hot water with dish soap/baking soda for 30 minutes to clear grease buildup. Empty the oil collector cup.
+- Auto-Clean Not Working: Check power supply and ensure oil tray is properly seated.
+
+=== DISHWASHER MANUAL ===
+Common Issues & Fixes:
+- Loud Grinding Sound: Unplug dishwasher, remove bottom dish rack, and inspect the lower spray arm and chopper/filter area for broken glass, seeds, or food bones.
+- Not Draining: Check sink garbage disposal knockout plug and clean the cylindrical fine-mesh filter at the bottom of the tub.
+- Dishes Not Clean: Ensure spray arm holes are not clogged with mineral buildup and rinse aid dispenser is filled.
+
+=== DRYER MANUAL ===
+Common Issues & Fixes:
+- Clothes Not Drying / Taking Too Long: Clean the lint trap/screen before every load and check the rear exhaust vent hose for lint blockages or kinks.
+- Dryer Won't Start: Ensure door is firmly shut (door switch) and check the home's 240V double-pole circuit breaker.
+
+=== AIR CONDITIONER (HVAC) MANUAL ===
+Common Issues & Fixes:
+- AC Not Cooling / Weak Airflow: Turn off thermostat/AC, open front panel, remove and wash dirty air filters, and let dry. Check outdoor condenser unit for leaves or debris blocking airflow.
+- Water Dripping Indoors: Indoor drain pipe is clogged with algae/dust; gently clear the drain outlet pipe.
+- Remote / Thermostat Blank: Replace AA/AAA batteries and check the AC MCB/breaker in the main electrical panel.
+
+=== WATER HEATER / GEYSER MANUAL ===
+Common Issues & Fixes:
+- No Hot Water: Check the geyser wall switch/MCB breaker. On electric geysers, press the thermal cut-out **reset button** (after turning power OFF).
+- Water Too Hot / Tripping Breaker: Thermostat may be set too high or heating element has scale buildup; lower thermostat to 50-55°C or call a technician to descale.
+- Leaking From Tank Body: Turn off power and water inlet immediately; tank corrosion requires professional replacement.
+
+=== CEILING FAN & EXHAUST FAN MANUAL ===
+Common Issues & Fixes:
+- Fan Running Very Slow / Humming: Turn off wall switch. Most common cause is a weak **2.25uF / 2.5uF capacitor**; an electrician can replace it in 5 minutes.
+- Wobbling / Rattling Noise: Turn off fan, check that blade screws and canopy/downrod bolts are tight, and clean dust off blades.
+
+=== INVERTER / UPS & BATTERY MANUAL ===
+Common Issues & Fixes:
+- Continuous Beeping / Overload: Unplug heavy appliances (geyser, iron, AC, mixer) from inverter-backed sockets and press the inverter reset button.
+- Short Backup Time: Check distilled water levels in tubular battery cells (top up only with distilled water, never tap water) and clean white/green corrosion off battery terminals.
+
+=== TELEVISION (LED / SMART TV) MANUAL ===
+Common Issues & Fixes:
+- No Picture / Black Screen With Sound: Shine a flashlight close to the screen—if you see a faint image, the LED backlight strips have failed (technician repair).
+- Wi-Fi Not Connecting / Frozen Apps: Unplug TV from wall for 60 seconds (hard reboot), then reconnect Wi-Fi.
+
+=== ELECTRIC IRON / TOASTER / KETTLE MANUAL ===
+Common Issues & Fixes:
+- Not Heating: Check wall socket with another device. For kettles, ensure base contact pins are dry and free of scale. For irons, inspect power cord near the handle for fraying (if frayed, stop using immediately).
+
+=== VACUUM CLEANER MANUAL ===
+Common Issues & Fixes:
+- Weak Suction: Empty dustbin/bag, wash or replace HEPA/foam filter, and check the flexible hose for a stuck sock or paper clog.
+- Overheating / Cuts Off: Unplug for 30 minutes to let thermal cutoff reset, and clear hair tangled around the floor brush roller.
+
+=== ELECTRICAL & PLUMBING SAFETY ===
+- Sparks, Burning Smell, or Gas Odor: CRITICAL HAZARD. Immediately evacuate, shut off main power breaker or gas valve, and call a licensed professional. Never attempt DIY repairs.
+- Outlet Not Working: Check for a tripped GFCI outlet (press the RESET button) or check the main breaker panel for a tripped switch.
+- Slow Sink / Tub Drain: Use a plunger or clean the P-trap/drain stopper of hair and soap buildup; avoid harsh chemical drain cleaners if pipes are old.
+
+=== AIR FRYER MANUAL ===
+Common Issues & Fixes:
+- Air Fryer Won't Turn On: Ensure the basket/drawer is pushed in completely until it clicks (safety micro-switch). Check wall outlet power.
+- Food Cooking Unevenly / Smoke: Clean grease from the upper heating coil and bottom drip pan; do not overfill the basket.
+
+=== COFFEE MAKER / ESPRESSO MACHINE MANUAL ===
+Common Issues & Fixes:
+- Slow Brewing / Not Pumping Water: Run a descaling cycle using a 1:1 white vinegar and water solution to clear mineral/calcium buildup.
+- Machine Won't Heat: Unplug for 5 minutes to reset thermal fuse; check water reservoir is properly seated.
+
+=== TOASTER / SANDWICH MAKER MANUAL ===
+Common Issues & Fixes:
+- Lever Won't Stay Down: Check if power is connected (electronic latch requires power). Clean crumbs from the bottom crumb tray.
+- Uneven Toasting: Unplug and gently shake out stuck bread pieces; never insert metal forks or knives.
+
+=== RICE COOKER / ELECTRIC PRESSURE COOKER (INSTANT POT) MANUAL ===
+Common Issues & Fixes:
+- Steam Leaking From Lid: Inspect and reseat the silicone sealing ring inside the lid; clean food particles from the float valve.
+- Burn Notice / Overheating: Add sufficient water/liquid and clean burnt residue from the bottom of the inner pot.
+
+=== BLENDER / FOOD PROCESSOR / JUICER MANUAL ===
+Common Issues & Fixes:
+- Motor Hums But Blades Don't Spin: Unplug immediately, check if food is jammed under the blade, and inspect the rubber drive coupler.
+- Won't Start: Ensure the jar/bowl and lid are twisted and locked into the safety interlock tabs.
+
+=== GARBAGE DISPOSAL MANUAL ===
+Common Issues & Fixes:
+- Humming But Not Spinning: Turn off wall switch, insert a 1/4-inch Allen wrench into the bottom center hole to manually free the jammed flywheel, then press the red reset button on the bottom.
+- Completely Dead: Check the red overload reset button underneath the unit and the wall switch/breaker.
+
+=== RANGE HOOD / EXHAUST FAN MANUAL ===
+Common Issues & Fixes:
+- Loud Vibration: Tighten fan wheel mounting nut and clean grease buildup from fan blades.
+- Lights Work But Fan Doesn't: Check fan speed switch contacts or motor capacitor.
+
+=== ROOM HEATER / SPACE HEATER MANUAL ===
+Common Issues & Fixes:
+- Heater Shuts Off Suddenly: Tip-over safety switch on the bottom may be triggered (place on a flat, hard floor) or overheat protection tripped (clean dust from rear air intake).
+
+=== HUMIDIFIER / DEHUMIDIFIER MANUAL ===
+Common Issues & Fixes:
+- Not Producing Mist (Humidifier): Clean the ultrasonic transducer disc with vinegar and replace/clean the wick filter.
+- Not Collecting Water (Dehumidifier): Clean air filter, check if bucket is full or misaligned, and inspect coils for frost buildup.
+
+=== AIR PURIFIER MANUAL ===
+Common Issues & Fixes:
+- Red Filter Light / Weak Airflow: Remove plastic wrap from new HEPA filter (common mistake), vacuum pre-filter, and hold the Filter Reset button for 3-5 seconds.
+
+=== IRONING / STEAMER (GARMENT STEAMER) MANUAL ===
+Common Issues & Fixes:
+- Spitting Brown Water / No Steam: Descale steam chamber with distilled water; always use distilled water to prevent mineral clogs.
+
+=== HAIR DRYER / STRAIGHTENER MANUAL ===
+Common Issues & Fixes:
+- Cuts Off Mid-Use: Clean lint and hair from the rear air intake mesh; press the ALCI/GFCI reset button on the plug.
+
+=== SEWING MACHINE MANUAL ===
+Common Issues & Fixes:
+- Thread Bunching / Jamming: Rethread both upper thread and bobbin with the presser foot UP; clean lint from the bobbin case and feed dogs.
+
+=== WATER PUMP / SUMP PUMP / BOOSTER PUMP MANUAL ===
+Common Issues & Fixes:
+- Pump Runs Continuously / Won't Shut Off: Check float switch for debris or tangling.
+- Pump Won't Start: Check GFCI outlet, circuit breaker, and pressure switch contacts.
+
+=== SOLAR WATER HEATER / SOLAR INVERTER MANUAL ===
+Common Issues & Fixes:
+- Low Hot Water Pressure: Flush sediment from solar tank and check air vent valve.
+- Inverter Not Charging From Solar: Check DC isolator switch, solar panel fuse, and clean dust/bird droppings off panels.
+
+=== SMART HOME / WI-FI ROUTER / MODEM MANUAL ===
+Common Issues & Fixes:
+- No Internet / Red LOS Light: Power cycle modem and router for 60 seconds; check fiber/coax cable is not bent or loose.
+- Slow Wi-Fi: Place router in an open central area away from microwaves and thick concrete walls.
+
+=== PRINTER / SCANNER MANUAL ===
+Common Issues & Fixes:
+- Paper Jam: Turn off printer, open rear/front access doors, and gently pull jammed paper in the direction of the paper path.
+- Blank Pages / Streaky Print: Run printhead cleaning utility and check ink/toner levels.
+
+=== ELECTRIC KETTLE / WATER DISPENSER MANUAL ===
+Common Issues & Fixes:
+- Kettle Not Heating: Descale bottom heating plate with lemon juice/vinegar; ensure base pins are dry.
+- Water Dispenser Not Cooling/Heating: Check rear ON/OFF switches for hot and cold tanks.
+
+=== GARAGE DOOR OPENER MANUAL ===
+Common Issues & Fixes:
+- Door Reverses Immediately: Clean and align the two infrared safety sensors near the bottom of the door tracks (both LEDs should be solid).
+
+=== SECURITY CAMERA / SMART DOORBELL MANUAL ===
+Common Issues & Fixes:
+- Offline / Not Recording: Check Wi-Fi signal strength, power adapter, and SD card storage health.

@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agentic Home Troubleshooting — Phase 1 Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #0f172a;
+      --surface-card: #1e293b;
+      --surface-hover: #27354f;
+      --border: #334155;
+      --border-accent: rgba(56, 189, 248, 0.3);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --primary: #38bdf8;
+      --primary-glow: rgba(56, 189, 248, 0.2);
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --accent-indigo: #818cf8;
+      --radius: 14px;
+      --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Top Bar */
+    header {
+      height: 64px;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 50;
+    }
+
+    .project-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.3rem 0.75rem;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid var(--border-accent);
+    }
+
+    .project-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .dept-tag {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(15, 23, 42, 0.8);
+      padding: 0.35rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .btn-icon {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-icon:hover {
+      background: var(--surface-hover);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Progress Bar */
+    .progress-bar-container {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 11.11%;
+      background: linear-gradient(90deg, var(--accent-indigo), var(--primary), var(--accent-emerald));
+      transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Main Deck Stage */
+    main {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 3rem;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      width: calc(100% - 6rem);
+      max-width: 1280px;
+      height: calc(100% - 3rem);
+      max-height: 820px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.75rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.97) translateY(12px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1) translateY(0);
+    }
+
+    /* Typography inside slides */
+    .slide-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .slide-title {
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: #ffffff;
+      margin-bottom: 1.5rem;
+    }
+
+    .slide-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.75rem;
+      max-width: 900px;
+    }
+
+    /* Grid Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+      flex: 1;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      flex: 1;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      flex: 1;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary-glow);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .card-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .card-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .card-list li {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      line-height: 1.45;
+    }
+
+    .card-list li::before {
+      content: "•";
+      color: var(--primary);
+      font-weight: bold;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    /* Tables */
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.88rem;
+    }
+
+    .comparison-table th {
+      background: #1e293b;
+      padding: 0.85rem 1rem;
+      text-align: left;
+      font-weight: 700;
+      color: var(--primary);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .comparison-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      vertical-align: top;
+      background: rgba(15, 23, 42, 0.4);
+    }
+
+    .comparison-table tr:hover td {
+      background: rgba(30, 41, 59, 0.6);
+    }
+
+    .comparison-table tr td:last-child {
+      color: #38bdf8;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.05);
+    }
+
+    /* Timeline Style for Literature Review */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .timeline-item {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      position: relative;
+    }
+
+    .timeline-year {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .timeline-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-text {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .timeline-limitation {
+      margin-top: 0.6rem;
+      padding-top: 0.6rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.775rem;
+      color: var(--accent-rose);
+    }
+
+    /* Architecture Box in Slide 8 */
+    .arch-flow-container {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .arch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .agent-node {
+      flex: 1;
+      background: var(--surface-card);
+      border: 1px solid var(--border-accent);
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .agent-node.triage { border-color: var(--accent-rose); }
+    .agent-node.diag { border-color: var(--primary); }
+    .agent-node.decision { border-color: var(--accent-amber); }
+    .agent-node.escalation { border-color: var(--accent-emerald); }
+
+    .node-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .node-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .flow-arrow {
+      color: var(--text-dim);
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    /* Footer / Slide Navigation Controls */
+    footer {
+      height: 64px;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+
+    .footer-left span strong {
+      color: var(--text-muted);
+    }
+
+    .nav-buttons {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-btn {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.5rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: #090d16;
+      border-color: var(--primary);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Title Slide Specific */
+    .title-slide-container {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .title-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--primary);
+      border: 1px solid var(--border-accent);
+      margin-bottom: 1.25rem;
+      width: fit-content;
+    }
+
+    .main-heading {
+      font-size: 3.2rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 1rem;
+    }
+
+    .main-subheading {
+      font-size: 1.35rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      max-width: 950px;
+    }
+
+    .title-meta-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 1.5rem;
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .meta-block h4 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .meta-block p {
+      font-size: 0.925rem;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .meta-block .sub-info {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header>
+    <div class="project-badge">
+      <span class="pill">Phase 1 Presentation</span>
+      <span class="project-name">Agentic Home Troubleshooting</span>
+      <span class="dept-tag">Dept. of ISE</span>
+    </div>
+    <div class="header-actions">
+      <span class="slide-counter" id="slideIndicator">01 / 09</span>
+      <button class="btn-icon" id="fullscreenBtn" title="Toggle Fullscreen">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        Fullscreen
+      </button>
+    </div>
+  </header>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- Stage -->
+  <main>
+
+    <!-- Slide 1: Title -->
+    <section class="slide active" data-index="0">
+      <div class="title-slide-container">
+        <div>
+          <span class="title-badge">Mini Project • Phase 1 Review</span>
+          <h1 class="main-heading">Agentic Home Troubleshooting</h1>
+          <p class="main-subheading">An Autonomous Multi-Agent Framework for Household Diagnostics & Risk-Aware Escalation</p>
+        </div>
+
+        <div class="title-meta-grid">
+          <div class="meta-block">
+            <h4>Project Team Members</h4>
+            <p><strong>Mahalakshmi</strong> <span class="sub-info">[USN: _____________]</span></p>
+            <p><strong>Prajwal</strong> <span class="sub-info">[USN: _____________]</span></p>
+            <p><strong>Deepti</strong> <span class="sub-info">[USN: _____________]</span></p>
+          </div>
+          <div class="meta-block">
+            <h4>Department & Institution</h4>
+            <p><strong>Information Science & Engineering</strong></p>
+            <p class="sub-info">[College / Institute Name]</p>
+            <p class="sub-info">Academic Year 2026 – 2027</p>
+          </div>
+          <div class="meta-block">
+            <h4>Project Mentorship</h4>
+            <p><strong>Internal Guide:</strong> [Guide Name]</p>
+            <p class="sub-info">Designation / Department</p>
+            <p class="sub-info">Phase: 01 (Architecture & Literature)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2: Abstract -->
+    <section class="slide" data-index="1">
+      <div class="slide-tag">01 • Executive Overview</div>
+      <h2 class="slide-title">Abstract</h2>
+      <p class="slide-subtitle">Bridging the gap between dangerous amateur DIY repairs and expensive, unnecessary professional service callouts.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">⚠️</div>
+            <div class="card-title">The Operational Challenge</div>
+          </div>
+          <p class="card-body">Household appliance breakdowns force homeowners into an inefficient binary dilemma:</p>
+          <ul class="card-list">
+            <li><strong>Financial Loss:</strong> Paying \$100–\$250 in callout fees for simple 2-minute fixes (flipped switches, clogged lint traps).</li>
+            <li><strong>Safety Hazards:</strong> Attempting complex repairs without safety validation, risking electrical shock, gas leaks, or water damage.</li>
+            <li><strong>Stateless Advice:</strong> Generic search results and static chatbots deliver overwhelming, context-blind information dumps.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">⚡</div>
+            <div class="card-title">The Agentic AI Solution</div>
+          </div>
+          <p class="card-body">We present a closed-loop multi-agent diagnostic state machine engineered with four core capabilities:</p>
+          <ul class="card-list">
+            <li><strong>Pre-diagnostic Triage:</strong> Programmatic safety circuit-breaker to halt dangerous conditions.</li>
+            <li><strong>Atomic Step Guidance:</strong> Emits single, non-destructive diagnostic tests sequentially.</li>
+            <li><strong>Quantitative Decision Engine:</strong> Dynamic score balancing user skills, tools, and repair risks.</li>
+            <li><strong>Automated Handover Artifact:</strong> Standardized diagnostic brief for incoming technicians.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: Introduction -->
+    <section class="slide" data-index="2">
+      <div class="slide-tag">02 • Foundation & Context</div>
+      <h2 class="slide-title">Introduction</h2>
+      <p class="slide-subtitle">Evolution from stateless generative text models to goal-driven, autonomous multi-agent state machines.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">🏠</div>
+            <div class="card-title">Domestic Utility Complexity</div>
+          </div>
+          <p class="card-body">Modern homes rely on sophisticated electro-mechanical systems (HVAC, inverter refrigerators, induction cooktops, smart breakers). Diagnosing them requires structured observation, sequential testing, and safety protocols.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">🤖</div>
+            <div class="card-title">Traditional LLM Limitations</div>
+          </div>
+          <p class="card-body">Single-prompt chatbots (e.g., vanilla ChatGPT) suffer from:</p>
+          <ul class="card-list">
+            <li>Zero state persistence across physical steps.</li>
+            <li>No boundary separation between safety checks and conversational banter.</li>
+            <li>Hallucination of non-existent error codes.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">🔄</div>
+            <div class="card-title">The Agentic AI Paradigm</div>
+          </div>
+          <p class="card-body">Agentic systems transition from passive text generation to active agency. They operate in continuous, goal-oriented loops:</p>
+          <p style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--primary); margin-top: 0.5rem; background: rgba(56, 189, 248, 0.1); padding: 0.4rem; border-radius: 6px;">
+            Perceive → Form Hypothesis → Execute Safe Action → Observe Feedback → Decide
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Literature Review -->
+    <section class="slide" data-index="3">
+      <div class="slide-tag">03 • Background & Prior Art</div>
+      <h2 class="slide-title">Literature Review (2020 – 2024)</h2>
+      <p class="slide-subtitle">Tracing the chronological evolution of AI-assisted diagnostic reasoning and multi-agent coordination.</p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">2020</div>
+          <div class="timeline-label">Rule-Based Expert Systems</div>
+          <div class="timeline-text">Static decision trees and Bayesian belief networks for industrial fault diagnosis. Relied on hardcoded IF-THEN rules.</div>
+          <div class="timeline-limitation"><strong>Limitation:</strong> Fragile, manual authoring, completely fails with unlisted consumer symptoms.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2022</div>
+          <div class="timeline-label">ReAct: Reason + Act</div>
+          <div class="timeline-text">Yao et al. (ICLR 2023) demonstrated combining chain-of-thought reasoning with tool-calling and observation traces in LLMs.</div>
+          <div class="timeline-limitation"><strong>Limitation:</strong> Monolithic single agents suffer instruction drift and lack safety boundaries.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2023</div>
+          <div class="timeline-label">Multi-Agent Collaboration</div>
+          <div class="timeline-text">AutoGen (Wu et al.) and MetaGPT (Hong et al.) introduced specialized persona cooperation with self-reflection loops.</div>
+          <div class="timeline-limitation"><strong>Limitation:</strong> Open-ended chatter; prone to infinite loops without deterministic state graphs.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2024</div>
+          <div class="timeline-label">Stateful Cyclic Graphs</div>
+          <div class="timeline-text">LangGraph and enterprise state machines constrained agent execution within cyclic directed graphs with typed schemas.</div>
+          <div class="timeline-limitation" style="color: var(--accent-emerald);"><strong>Our Leverage:</strong> Enables deterministic safety cutoffs and bounded diagnostic iterations.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: Problem Statement -->
+    <section class="slide" data-index="4">
+      <div class="slide-tag">04 • Problem Definition</div>
+      <h2 class="slide-title">Problem Statement</h2>
+      <p class="slide-subtitle">Quantifying the four critical failures in current residential troubleshooting methods.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon" style="color: var(--accent-rose); background: rgba(244, 63, 94, 0.15);">💸</div>
+            <div class="card-title">1. Economic Inefficiency & Premature Callouts</div>
+          </div>
+          <p class="card-body">Studies show over 30% of service callouts are triggered by non-technical issues (tripped breakers, clogged filters, unlatched doors). Homeowners pay \$150+ in basic inspection fees that could have been avoided safely.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon" style="color: var(--accent-rose); background: rgba(244, 63, 94, 0.15);">⚡</div>
+            <div class="card-title">2. Critical Physical & Safety Hazards</div>
+          </div>
+          <p class="card-body">Untrained DIYers frequently dismantle appliances while energized or handle pressurized gas/refrigerant lines. Existing digital assistants offer no hard execution halt when severe hazards are present.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon" style="color: var(--accent-amber); background: rgba(245, 158, 11, 0.15);">📑</div>
+            <div class="card-title">3. Information Overload & Chatbot Drift</div>
+          </div>
+          <p class="card-body">DIY forums and 20-minute video tutorials overwhelm non-technical users. Standard chatbots dump walls of text without verifying whether step 1 was completed before proposing step 5.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon" style="color: var(--accent-amber); background: rgba(245, 158, 11, 0.15);">⏱️</div>
+            <div class="card-title">4. The "Cold-Start" Handover Deficit</div>
+          </div>
+          <p class="card-body">When a technician arrives, homeowners cannot articulate exact error codes, sequence of failures, or tests already performed. Technicians repeat diagnostic cycles, inflating billable labor hours.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: Objectives -->
+    <section class="slide" data-index="5">
+      <div class="slide-tag">05 • Project Goals</div>
+      <h2 class="slide-title">Objectives of the Project</h2>
+      <p class="slide-subtitle">Four distinct architectural goals designed to build a complete, safe, and verifiable agentic system.</p>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-icon">1</div>
+          <div class="card-title" style="font-size: 1rem;">Safety Triage Filter</div>
+          <p class="card-body" style="font-size: 0.825rem;">Deploy a dedicated heuristic filter to classify incoming issues into risk tiers (0–10) and trigger immediate hard halts for gas, water, or high-voltage risks.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">2</div>
+          <div class="card-title" style="font-size: 1rem;">Atomic Diagnostics</div>
+          <p class="card-body" style="font-size: 0.825rem;">Formulate single-step non-destructive checks requiring standard tools. Await user observation before generating the next test step.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">3</div>
+          <div class="card-title" style="font-size: 1rem;">Decision Matrix Engine</div>
+          <p class="card-body" style="font-size: 0.825rem;">Mathematically balance user skill, required tool investments, safety risk, and attempt counts to deliver an authoritative <strong>FIX_IT</strong> or <strong>CALL_PRO</strong> verdict.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">4</div>
+          <div class="card-title" style="font-size: 1rem;">Pro Handover Brief</div>
+          <p class="card-body" style="font-size: 0.825rem;">Automatically compile structured technician briefs summarizing appliance specs, completed test logs, suspected components, and cost estimates.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7: Existing System vs Proposed System -->
+    <section class="slide" data-index="6">
+      <div class="slide-tag">06 • Comparative Analysis</div>
+      <h2 class="slide-title">Existing System vs. Proposed System</h2>
+      <p class="slide-subtitle">A multi-dimensional comparison contrasting traditional solutions with Agentic Home Troubleshooting.</p>
+
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Feature / Dimension</th>
+            <th>Manuals & Video Forums</th>
+            <th>Generic Chatbots (ChatGPT)</th>
+            <th>Proposed System (Agentic AI)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>System Architecture</strong></td>
+            <td>Static, one-way broadcast media</td>
+            <td>Single-agent stateless prompt model</td>
+            <td><strong>Cyclic Multi-Agent State Graph</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Safety Protocol</strong></td>
+            <td>Passive disclaimer text</td>
+            <td>Unreliable text advice; hallucination risk</td>
+            <td><strong>Programmatic Triage Circuit Breaker</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Step Granularity</strong></td>
+            <td>Long multi-step instructions</td>
+            <td>Unordered bulk text dumps</td>
+            <td><strong>Atomic (One verifiable action at a time)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Economic & Tool Awareness</strong></td>
+            <td>Assumes user owns all tools</td>
+            <td>No cost/effort evaluation</td>
+            <td><strong>Tool Cost vs Service Fee Matrix</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Technician Handover</strong></td>
+            <td>None</td>
+            <td>Raw conversation transcript</td>
+            <td><strong>Structured Technical Handover Brief</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Slide 8: Proposed System Architecture -->
+    <section class="slide" data-index="7">
+      <div class="slide-tag">07 • System Design</div>
+      <h2 class="slide-title">Proposed System Architecture</h2>
+      <p class="slide-subtitle">A four-agent collaborative state graph operating on a shared, strictly typed Pydantic state contract.</p>
+
+      <div class="arch-flow-container">
+        <div class="arch-row">
+          <div class="agent-node triage">
+            <div class="node-title" style="color: var(--accent-rose);">1. Triage Agent</div>
+            <div class="node-sub">Hazard Evaluation & Category Classification (Risk 0–10)</div>
+          </div>
+          <div class="flow-arrow">➔ Safe</div>
+          <div class="agent-node diag">
+            <div class="node-title" style="color: var(--primary);">2. Diagnostic Agent</div>
+            <div class="node-sub">Atomic Non-Destructive Step Generation</div>
+          </div>
+          <div class="flow-arrow">➔ Test</div>
+          <div class="agent-node" style="border-color: #64748b;">
+            <div class="node-title" style="color: #ffffff;">User In-The-Loop</div>
+            <div class="node-sub">Executes Step & Feeds Back Result</div>
+          </div>
+        </div>
+
+        <div class="arch-row" style="justify-content: flex-end; padding: 0.5rem 0;">
+          <div style="font-size: 0.85rem; color: var(--accent-rose); font-family: var(--font-mono);">[Hazard Detected] ───────────────────────────┐</div>
+        </div>
+
+        <div class="arch-row">
+          <div class="agent-node decision" style="margin-right: auto; max-width: 48%;">
+            <div class="node-title" style="color: var(--accent-amber);">3. Decision Matrix Agent</div>
+            <div class="node-sub">Verdict = f(Risk, Tool Cost, Skill, Attempts) → FIX_IT or CALL_PRO</div>
+          </div>
+          <div class="flow-arrow">➔ Escalate</div>
+          <div class="agent-node escalation" style="max-width: 48%;">
+            <div class="node-title" style="color: var(--accent-emerald);">4. Escalation Agent</div>
+            <div class="node-sub">Technician Handover Brief & Cost Estimation Generation</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9: Methodology & Roadmap -->
+    <section class="slide" data-index="8">
+      <div class="slide-tag">08 • Execution Plan</div>
+      <h2 class="slide-title">Methodology & Project Roadmap</h2>
+      <p class="slide-subtitle">Structured three-phase execution plan leading to final deployment and experimental evaluation.</p>
+
+      <div class="grid-3">
+        <div class="card" style="border-color: var(--primary);">
+          <div class="card-header">
+            <div class="card-icon">1</div>
+            <div class="card-title">Phase 1: Architecture</div>
+          </div>
+          <span class="pill" style="width: fit-content; margin-bottom: 0.5rem; background: rgba(16, 185, 129, 0.15); color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.3);">Current Stage • Complete</span>
+          <ul class="card-list">
+            <li>Literature survey (2020–2024 evolution).</li>
+            <li>Problem specification & use case modeling.</li>
+            <li>State schema & multi-agent graph specification.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">2</div>
+            <div class="card-title">Phase 2: Implementation</div>
+          </div>
+          <span class="pill" style="width: fit-content; margin-bottom: 0.5rem;">Upcoming Milestone</span>
+          <ul class="card-list">
+            <li>Pydantic state schemas & safety rule engine.</li>
+            <li>LangGraph directed cyclic state machine orchestration.</li>
+            <li>Unit test suites for 4 specialized agents.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">3</div>
+            <div class="card-title">Phase 3: UI & Defense</div>
+          </div>
+          <span class="pill" style="width: fit-content; margin-bottom: 0.5rem; background: rgba(245, 158, 11, 0.15); color: var(--accent-amber); border-color: rgba(245, 158, 11, 0.3);">Final Milestone</span>
+          <ul class="card-list">
+            <li>Interactive Web / Chat interface.</li>
+            <li>25+ household failure scenario benchmark tests.</li>
+            <li>Accuracy, safety cutoff rate & cost savings report.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Navigation -->
+  <footer>
+    <div class="footer-left">
+      <span>Team: <strong>Mahalakshmi, Prajwal, Deepti</strong></span>
+      <span>•</span>
+      <span>Dept: <strong>Information Science & Engineering</strong></span>
+      <span>•</span>
+      <span>Project: <strong>Agentic Home Troubleshooting</strong></span>
+    </div>
+    <div class="nav-buttons">
+      <button class="nav-btn" id="prevBtn" disabled>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        Previous
+      </button>
+      <button class="nav-btn" id="nextBtn">
+        Next
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const slideIndicator = document.getElementById('slideIndicator');
+    const progressBar = document.getElementById('progressBar');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+    let currentSlide = 0;
+    const totalSlides = slides.length;
+
+    function updateSlide(newIndex) {
+      if (newIndex < 0 || newIndex >= totalSlides) return;
+
+      slides[currentSlide].classList.remove('active');
+      currentSlide = newIndex;
+      slides[currentSlide].classList.add('active');
+
+      // Update Counter
+      const formattedCurrent = String(currentSlide + 1).padStart(2, '0');
+      const formattedTotal = String(totalSlides).padStart(2, '0');
+      slideIndicator.textContent = `${formattedCurrent} / ${formattedTotal}`;
+
+      // Update Progress Bar
+      const progressPercent = ((currentSlide + 1) / totalSlides) * 100;
+      progressBar.style.width = `${progressPercent}%`;
+
+      // Update Buttons
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === totalSlides - 1;
+    }
+
+    prevBtn.addEventListener('click', () => updateSlide(currentSlide - 1));
+    nextBtn.addEventListener('click', () => updateSlide(currentSlide + 1));
+
+    // Keyboard Navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        updateSlide(currentSlide + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        updateSlide(currentSlide - 1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        updateSlide(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        updateSlide(totalSlides - 1);
+      }
+    });
+
+    // Fullscreen Toggle
+    fullscreenBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => alert(`Error: ${err.message}`));
+      } else {
+        document.exitFullscreen();
+      }
+    });
+  </script>
+</body>
+</html>

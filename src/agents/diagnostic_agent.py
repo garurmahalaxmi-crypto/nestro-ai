@@ -175,13 +175,35 @@ class DiagnosticAgent:
                 convo_lines.append(f"{role}: {clean_text[:300]}")
         convo_text = "\n".join(convo_lines) if convo_lines else "None"
 
+        raw_lower = (state.raw_user_input or "").strip().lower()
+
+        # Greeting / Casual Chat Gate
+        greeting_words = (
+            "hi", "hello", "hey", "hii", "helo", "good morning", "good afternoon",
+            "good evening", "how are you", "who are you", "what can you do",
+            "thanks", "thank you", "bye", "ok", "okay"
+        )
+        clean_msg = re.sub(r"[^\w\s]", "", raw_lower).strip()
+        if clean_msg in greeting_words or (len(clean_msg.split()) <= 2 and any(clean_msg.startswith(g) for g in ("hi ", "hello ", "hey "))):
+            return DiagnosisStep(
+                step_number=step_idx + 1,
+                title="Hello! I'm Nestro",
+                instruction=(
+                    "Hi! I'm Nestro, your AI Home Appliance Troubleshooting Assistant. "
+                    "Tell me which home appliance or electronic device is having an issue "
+                    "(for example: washing machine, AC, refrigerator, TV, mixer grinder, or PS5) "
+                    "and what problem you're seeing, and I'll guide you step by step!"
+                ),
+                expected_outcome="User describes a home appliance issue.",
+                risk_level="Low"
+            )
+
         # Deterministic Non-Appliance Gate (blocks items like book, pen, ballpoint, car, etc.)
         non_appliance_words = (
             "book", "notebook", "pen", "ballpoint", "pencil", "eraser",
             "shoe", "shoes", "shirt", "clothes", "car", "bike", "bicycle",
             "scooter", "homework", "exam", "math", "essay"
         )
-        raw_lower = (state.raw_user_input or "").lower()
         if any(re.search(rf"\b{w}\b", raw_lower) for w in non_appliance_words):
             return DiagnosisStep(
                 step_number=step_idx + 1,

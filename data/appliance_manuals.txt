@@ -193,3 +193,31 @@ Common Issues & Fixes:
 === SECURITY CAMERA / SMART DOORBELL MANUAL ===
 Common Issues & Fixes:
 - Offline / Not Recording: Check Wi-Fi signal strength, power adapter, and SD card storage health.
+
+
+=== WASHING MACHINE ERROR CODES & COMMON FAULTS (LG / SAMSUNG / IFB / BOSCH) ===
+- OE / 5E / E21 (Drain Error): Clean the front-bottom coin/drain pump filter, check for kinked drain hose, and clear blockages.
+- UE / UB (Unbalanced Load): Redistribute heavy clothes evenly inside the drum and ensure the machine feet are level on the floor.
+- dE / dE1 / dC (Door Lock Error): Press the door firmly until it clicks, inspect the rubber gasket for trapped clothes, and check the door latch.
+- IE / 4E (Water Inlet Error): Ensure both taps are fully open, clean the small mesh inlet filter at the back of the machine, and check water pressure.
+
+=== SPLIT & WINDOW AC ERROR CODES & FAULTS (VOLTAS / DAIKIN / LG / SAMSUNG) ===
+- CH05 / E1 / E5 (Communication / Sensor Error): Turn off the main MCB for 5 minutes to reset, then check indoor-to-outdoor unit power.
+- Weak Cooling / Ice on Evaporator: Clean the indoor dust filters every 2 weeks, ensure outdoor unit fan has clear airflow, and check for low refrigerant.
+- Water Leaking Indoors: Flush the indoor drain pipe to clear algae/dust clogs and check that the indoor unit is tilted slightly toward the drain.
+
+=== REFRIGERATOR COOLING & NOISE FAULTS ===
+- Fridge Not Cooling / Freezer Cold: Clean dust from the rear/bottom condenser coils, check if air vents inside are blocked by food containers, and verify door gasket seal.
+- Excessive Buzzing / Clicking: Check if the fridge is touching the wall, level the front feet, and ensure compressor area has ventilation.
+
+=== MICROWAVE OVEN FAULTS ===
+- Not Heating (Turntable Spins): High-voltage magnetron or diode/capacitor fault — do NOT open the casing; call a certified technician.
+- Sparks Inside Cavity: Remove any metal foil/utensils, clean food splatter on the mica waveguide cover, and replace burnt waveguide cover if damaged.
+
+=== MIXER GRINDER & CEILING FAN FAULTS ===
+- Mixer Suddenly Stops: Press the red overload reset button at the bottom of the mixer base after letting the motor cool for 5 minutes.
+- Ceiling Fan Wobbling / Loud Hum: Tighten blade screws, check downrod mounting, and if fan runs very slow with a hum, replace the 2.25uF/2.5uF fan capacitor.
+
+=== RO WATER PURIFIER & GEYSER FAULTS ===
+- RO Low Water Flow / Bad Taste: Flush or replace sediment, carbon, and RO membrane filters (every 6–12 months) and check inlet water pressure.
+- Geyser No Hot Water: Check the MCB/power indicator, press the thermal cut-out reset button under the bottom cover (after switching off power), or inspect thermostat.

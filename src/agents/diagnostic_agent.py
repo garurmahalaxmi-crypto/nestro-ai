@@ -181,7 +181,7 @@ class DiagnosticAgent:
         greeting_words = (
             "hi", "hello", "hey", "hii", "helo", "good morning", "good afternoon",
             "good evening", "how are you", "who are you", "what can you do",
-            "thanks", "thank you", "bye", "ok", "okay"
+            "thanks", "thank you", "bye", "ok", "okay", "test", "help", "cool", "nice", "good"
         )
         clean_msg = re.sub(r"[^\w\s]", "", raw_lower).strip()
         if clean_msg in greeting_words or (len(clean_msg.split()) <= 2 and any(clean_msg.startswith(g) for g in ("hi ", "hello ", "hey "))):

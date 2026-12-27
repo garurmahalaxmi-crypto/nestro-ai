@@ -195,6 +195,7 @@ class DiagnosticAgent:
                     "and what problem you're seeing, and I'll guide you step by step!"
                 ),
                 expected_outcome="User describes a home appliance issue.",
+                observation_prompt="Which home appliance or electronic device needs help?",
                 risk_level="Low"
             )
 
@@ -214,6 +215,7 @@ class DiagnosticAgent:
                     "Please ask about a household appliance!"
                 ),
                 expected_outcome="User provides a valid home appliance or electronic device.",
+                observation_prompt="Please share a home appliance issue you need help with.",
                 risk_level="Low"
             )
 
@@ -234,6 +236,7 @@ class DiagnosticAgent:
                     "and contact a certified technician immediately."
                 ),
                 expected_outcome="Area is safe and power/gas is isolated before technician inspection.",
+                observation_prompt="Have you safely turned off the main power/gas and contacted a technician?",
                 risk_level="High"
             )
 

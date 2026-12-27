@@ -171,43 +171,63 @@ def serve_index():
 
 @app.post("/api/start")
 async def start_session(request: Request):
-    body = await request.json()
-    problem = body.get("problem", "").strip()
-    if not problem:
-        return {"error": "Please describe your problem."}
-    state = workflow.start_session(problem)
-    SESSIONS[state.session_id] = state
-    return {
-        "session_id": state.session_id,
-        "category": state.triage.category if state.triage else "Home Appliance",
-        "is_emergency": bool(state.triage and state.triage.is_emergency),
-        "immediate_action": (getattr(state.triage, "immediate_action", "") or getattr(state.triage, "safety_notes", "")) if state.triage else "",
-        "current_step": {
-            "title": state.current_step.title,
-            "instruction": state.current_step.instruction
-        } if state.current_step else None
-    }
+    try:
+        body = await request.json()
+        problem = body.get("problem", "").strip()
+        if not problem:
+            return {"error": "Please describe your problem."}
+        state = workflow.start_session(problem)
+        SESSIONS[state.session_id] = state
+        return {
+            "session_id": state.session_id,
+            "category": state.triage.category if state.triage else "Home Appliance",
+            "is_emergency": bool(state.triage and state.triage.is_emergency),
+            "immediate_action": (getattr(state.triage, "immediate_action", "") or getattr(state.triage, "safety_notes", "")) if state.triage else "",
+            "current_step": {
+                "title": state.current_step.title,
+                "instruction": state.current_step.instruction
+            } if state.current_step else None
+        }
+    except Exception as e:
+        return {
+            "category": "Home Appliance",
+            "is_emergency": False,
+            "current_step": {
+                "title": "Temporary Service Issue",
+                "instruction": f"Please try again in a moment. ({e})"
+            }
+        }
 
 
 @app.post("/api/feedback")
 async def submit_feedback(request: Request):
-    body = await request.json()
-    session_id = body.get("session_id")
-    feedback = body.get("feedback", "").strip()
-    if not session_id or session_id not in SESSIONS:
-        return {"error": "Session not found."}
-    state = workflow.process_step_feedback(SESSIONS[session_id], feedback)
-    SESSIONS[session_id] = state
-    return {
-        "session_id": state.session_id,
-        "category": state.triage.category if state.triage else "Home Appliance",
-        "is_emergency": bool(state.triage and state.triage.is_emergency),
-        "immediate_action": (getattr(state.triage, "immediate_action", "") or getattr(state.triage, "safety_notes", "")) if state.triage else "",
-        "current_step": {
-            "title": state.current_step.title,
-            "instruction": state.current_step.instruction
-        } if state.current_step else None
-    }
+    try:
+        body = await request.json()
+        session_id = body.get("session_id")
+        feedback = body.get("feedback", "").strip()
+        if not session_id or session_id not in SESSIONS:
+            return {"error": "Session not found."}
+        state = workflow.process_step_feedback(SESSIONS[session_id], feedback)
+        SESSIONS[session_id] = state
+        return {
+            "session_id": state.session_id,
+            "category": state.triage.category if state.triage else "Home Appliance",
+            "is_emergency": bool(state.triage and state.triage.is_emergency),
+            "immediate_action": (getattr(state.triage, "immediate_action", "") or getattr(state.triage, "safety_notes", "")) if state.triage else "",
+            "current_step": {
+                "title": state.current_step.title,
+                "instruction": state.current_step.instruction
+            } if state.current_step else None
+        }
+    except Exception as e:
+        return {
+            "category": "Home Appliance",
+            "is_emergency": False,
+            "current_step": {
+                "title": "Temporary Service Issue",
+                "instruction": f"Please try again in a moment. ({e})"
+            }
+        }
 
 
 @app.post("/api/diagnose-image")

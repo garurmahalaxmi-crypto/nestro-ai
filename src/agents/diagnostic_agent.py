@@ -283,6 +283,11 @@ class DiagnosticAgent:
         Full Conversation History (use this to stay 100% connected to what the user already told you):
         {convo_text}
 
+        Follow-up / Cost Question Rule:
+        If the user's latest message asks about cost, price, charges, or how much a repair/part will cost,
+        answer their cost question directly and clearly in Indian Rupees (₹) for the current appliance
+        (e.g., DIY check ₹0, typical technician visit ₹300–₹500, part/repair range ₹500–₹2,000 depending on the issue).
+
         Previous Diagnostic Steps & Observations: {json.dumps(history_summary)}
         Step Index to Generate: {step_idx}
 

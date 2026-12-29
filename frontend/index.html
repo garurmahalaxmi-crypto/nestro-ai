@@ -860,11 +860,6 @@
       }, 300);
     }, 2400);
     setTimeout(() => { document.getElementById('splashIntro')?.classList.add('hide'); }, 1750);
-    if (window.Lenis) {
-      const lenis = new Lenis({ duration: 1.2, smoothWheel: true });
-      function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
-      requestAnimationFrame(raf);
-    }
     let currentSessionId = null;
     let pendingAttachments = [];
     let camStream = null;

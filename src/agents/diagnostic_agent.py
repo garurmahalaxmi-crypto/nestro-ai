@@ -175,14 +175,15 @@ class DiagnosticAgent:
                 convo_lines.append(f"{role}: {clean_text[:300]}")
         convo_text = "\n".join(convo_lines) if convo_lines else "None"
 
-        # Always evaluate the LATEST user message (from step_history[-1].user_feedback if present)
+        # Always evaluate the LATEST user message (from chat_history if present)
         latest_user_msg = state.raw_user_input or ""
-        if getattr(state, "step_history", None):
-            for rec in reversed(state.step_history):
-                fb = getattr(rec, "user_feedback", None)
-                if fb and str(fb).strip():
-                    latest_user_msg = str(fb).strip()
-                    break
+        if getattr(state, "chat_history", None):
+            for msg in reversed(state.chat_history):
+                if isinstance(msg, dict) and msg.get("role") == "user":
+                    txt = msg.get("content") or msg.get("text") or msg.get("message")
+                    if txt and str(txt).strip():
+                        latest_user_msg = str(txt).strip()
+                        break
         raw_lower = latest_user_msg.strip().lower()
 
         # Greeting / Casual Chat Gate

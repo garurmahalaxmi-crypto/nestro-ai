@@ -530,7 +530,7 @@
     <div class="drop-dot" style="top:22%;right:22%;animation-delay:-1.5s;"></div>
     <div class="drop-dot" style="bottom:28%;right:26%;animation-delay:-3.5s;"></div>
     <div style="text-align:center;z-index:5;max-width:720px;animation:slideZoomIn 0.8s ease;">
-      <div style="display:inline-block;padding:6px 16px;border-radius:999px;background:#0B1930;border:1px solid #153A63;font-size:13px;font-weight:700;color:#19C9FF;margin-bottom:16px;">Welcome to FixMate</div>
+      <div style="display:inline-block;padding:6px 16px;border-radius:999px;background:#0B1930;border:1px solid #153A63;font-size:13px;font-weight:700;color:#19C9FF;margin-bottom:16px;">Welcome to Nestro</div>
       <h1 style="font-size:54px;font-weight:800;line-height:1.12;color:#F5F8FF;">Welcome, <span style="color:#19C9FF;">How can I help you?</span></h1>
       <div id="swapTicker" style="margin-top:16px;font-size:15px;font-weight:600;color:#A8B8D0;min-height:24px;transition:transform 0.4s,opacity 0.4s;">🌀 Washing Machine</div>
     </div>
@@ -2054,8 +2054,12 @@
         if (data.is_emergency) {
           panel.innerHTML += `<div style="color:#fb7185;font-weight:700;margin-top:8px;">🚨 SAFETY ALERT (${data.category})</div><p style="margin-top:6px;">${data.immediate_action}</p>`;
           updateCostAndTime(data);
+          document.getElementById('rightDrawer').style.transform = 'perspective(900px) translateX(0) rotateY(0)';
         } else if (data.current_step) {
           updateCostAndTime(data);
+          if (/technician|certified|professional/i.test(`${text} ${data.current_step.title} ${data.current_step.instruction}`)) {
+            document.getElementById('rightDrawer').style.transform = 'perspective(900px) translateX(0) rotateY(0)';
+          }
           const title = data.current_step.title;
           const instr = data.current_step.instruction;
           const q = encodeURIComponent(`how to fix ${data.category || ''} ${title}`);

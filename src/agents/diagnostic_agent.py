@@ -175,7 +175,14 @@ class DiagnosticAgent:
                 convo_lines.append(f"{role}: {clean_text[:300]}")
         convo_text = "\n".join(convo_lines) if convo_lines else "None"
 
-        raw_lower = (state.raw_user_input or "").strip().lower()
+        # Always evaluate the LATEST user message (not just the initial raw_user_input)
+        latest_user_msg = state.raw_user_input or ""
+        if getattr(state, "conversation_history", None):
+            for msg in reversed(state.conversation_history):
+                if isinstance(msg, dict) and msg.get("role") == "user" and msg.get("content"):
+                    latest_user_msg = msg["content"]
+                    break
+        raw_lower = latest_user_msg.strip().lower()
 
         # Greeting / Casual Chat Gate
         greeting_words = (

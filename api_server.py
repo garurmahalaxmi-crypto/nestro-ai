@@ -208,7 +208,9 @@ async def submit_feedback(request: Request):
         if not session_id or session_id not in SESSIONS:
             return {"error": "Session not found."}
         prev = SESSIONS[session_id]
-        if (prev.raw_user_input or "").strip().lower() in ("hi", "hello", "hey", "hii", "helo", "test", "help", "ok", "okay"):
+        import re as _re
+        prev_clean = _re.sub(r"[^\w\s]", "", (prev.raw_user_input or "").strip().lower())
+        if prev_clean in ("test", "help", "ok", "okay", "cool", "nice", "good") or _re.match(r"^(hi+|he+l+o+|he+y+)\b", prev_clean):
             prev.raw_user_input = feedback
         state = workflow.process_step_feedback(prev, feedback)
         SESSIONS[session_id] = state

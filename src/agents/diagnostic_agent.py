@@ -256,9 +256,9 @@ class DiagnosticAgent:
         detected_brands = [b.upper() for b in known_brands if re.search(rf"\b{b}\b", raw_lower)]
         brand_context = f"Detected Brand/Model: {', '.join(detected_brands)}" if detected_brands else "Brand/Model: Not specified"
 
-        # Retrieve relevant appliance manual context via RAG with Confidence Gate
+        # Retrieve relevant appliance manual context via RAG with Confidence Gate using LATEST message
         rag_context, is_grounded, best_dist = retrieve_manual_context_with_confidence(
-            query=state.raw_user_input,
+            query=latest_user_msg,
             category=state.triage.category if state.triage else ""
         )
         if not is_grounded:
@@ -284,6 +284,7 @@ class DiagnosticAgent:
         Device / Category: {state.triage.category if state.triage else 'General'}
         {brand_context}
         Initial Complaint: {state.raw_user_input}
+        Latest User Message (ANSWER THIS DIRECTLY): {latest_user_msg}
         Retrieved Appliance Manual Knowledge (RAG):
         {grounding_instruction}
 

@@ -175,12 +175,13 @@ class DiagnosticAgent:
                 convo_lines.append(f"{role}: {clean_text[:300]}")
         convo_text = "\n".join(convo_lines) if convo_lines else "None"
 
-        # Always evaluate the LATEST user message (from chat_history if present)
+        # Always evaluate the LATEST user message (from chat_history if present, supporting dict or object)
         latest_user_msg = state.raw_user_input or ""
         if getattr(state, "chat_history", None):
             for msg in reversed(state.chat_history):
-                if isinstance(msg, dict) and msg.get("role") == "user":
-                    txt = msg.get("content") or msg.get("text") or msg.get("message")
+                role = msg.get("role") if isinstance(msg, dict) else getattr(msg, "role", None)
+                if role and str(role).lower() == "user":
+                    txt = (msg.get("content") or msg.get("text") or msg.get("message")) if isinstance(msg, dict) else (getattr(msg, "content", None) or getattr(msg, "text", None) or getattr(msg, "message", None))
                     if txt and str(txt).strip():
                         latest_user_msg = str(txt).strip()
                         break

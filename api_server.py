@@ -207,7 +207,10 @@ async def submit_feedback(request: Request):
         feedback = body.get("feedback", "").strip()
         if not session_id or session_id not in SESSIONS:
             return {"error": "Session not found."}
-        state = workflow.process_step_feedback(SESSIONS[session_id], feedback)
+        prev = SESSIONS[session_id]
+        if (prev.raw_user_input or "").strip().lower() in ("hi", "hello", "hey", "hii", "helo", "test", "help", "ok", "okay"):
+            prev.raw_user_input = feedback
+        state = workflow.process_step_feedback(prev, feedback)
         SESSIONS[session_id] = state
         return {
             "session_id": state.session_id,

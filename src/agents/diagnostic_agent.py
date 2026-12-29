@@ -194,7 +194,7 @@ class DiagnosticAgent:
             "thanks", "thank you", "bye", "ok", "okay", "test", "help", "cool", "nice", "good"
         )
         clean_msg = re.sub(r"[^\w\s]", "", raw_lower).strip()
-        if step_idx == 0 and (clean_msg in greeting_words or (len(clean_msg.split()) <= 2 and any(clean_msg.startswith(g) for g in ("hi ", "hello ", "hey ")))):
+        if step_idx == 0 and (clean_msg in greeting_words or re.match(r"^(hi+|he+l+o+|he+y+)\b", clean_msg)):
             return DiagnosisStep(
                 step_number=step_idx + 1,
                 title="Hello! I'm Nestro",

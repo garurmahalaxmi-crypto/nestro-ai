@@ -294,8 +294,9 @@ class DiagnosticAgent:
         Full Conversation History (use this to stay 100% connected to what the user already told you):
         {convo_text}
 
-        Follow-up / Cost Question Rule:
-        If the user's latest message asks about cost, price, charges, or how much a repair/part will cost,
+        Follow-up / Cost & Memory Question Rule:
+        - If the user's latest message asks about the conversation itself (e.g., "what was my first question?", "what did you tell me earlier?"), answer accurately using the Full Conversation History above.
+        - If the user's latest message asks about cost, price, charges, or how much a repair/part will cost,
         answer their cost question directly and clearly in Indian Rupees (₹) for the current appliance
         (e.g., DIY check ₹0, typical technician visit ₹300–₹500, part/repair range ₹500–₹2,000 depending on the issue).
 

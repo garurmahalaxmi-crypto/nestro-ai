@@ -297,6 +297,7 @@ class DiagnosticAgent:
         {convo_text}
 
         Follow-up / Cost & Memory Question Rule:
+        - If the user's latest message mentions a DIFFERENT appliance or device than the Initial Complaint (e.g., switching from heater to hair straightener, or from AC to TV), immediately switch to troubleshooting the NEW device in Latest User Message.
         - If the user's latest message asks about the conversation itself (e.g., "what was my first question?", "what did you tell me earlier?"), answer accurately using the Full Conversation History above.
         - If the user's latest message asks about cost, price, charges, or how much a repair/part will cost,
         answer their cost question directly and clearly in Indian Rupees (₹) for the current appliance

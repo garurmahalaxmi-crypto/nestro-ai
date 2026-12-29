@@ -279,8 +279,8 @@ class DiagnosticAgent:
                 "'I can only help troubleshoot home appliances and home electronics (such as washing machines, ACs, refrigerators, TVs, mixer grinders, and consoles). Please ask about a household appliance.' "
                 "2) If it IS a valid home appliance or home electronic, do NOT mention any unrelated manuals (like Wi-Fi router or clothes dryer). "
                 "Instead, provide clear, accurate, safe step-by-step troubleshooting directly for that device. "
-                "3) If the user's message is a playful or casual request (e.g., 'I am bored', 'sing me a song', 'tell me a joke', 'dance', 'exercise'), "
-                "respond warmly and creatively like ChatGPT WITH a fun home-appliance or fixing twist (e.g., a short catchy song or joke about home appliances)."
+                "3) ONLY if the user explicitly asks for a song, joke, or says they are bored, respond with a short, fun home-appliance song or joke. "
+                "For ALL normal appliance troubleshooting questions, NEVER sing or joke — give clear, serious, step-by-step repair instructions."
             )
         )
 

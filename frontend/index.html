@@ -2072,12 +2072,14 @@
           window._lastSid = currentSessionId;
           const stepNum = Math.min(window._stepCount, 4);
           const pct = stepNum * 25;
-          const cardHtml = `
-            <div class="ai-card" style="margin:14px 0;padding:4px 0;">
+          const progressHtml = (data.is_troubleshooting !== false) ? `
               <div style="margin-bottom:10px;">
                 <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#94a3b8;margin-bottom:4px;"><span>Diagnostic Progress</span><strong style="color:#19C9FF;">Step ${stepNum} of 4</strong></div>
                 <div style="height:5px;background:rgba(255,255,255,0.08);border-radius:999px;overflow:hidden;"><div style="width:${pct}%;height:100%;background:linear-gradient(90deg,#19C9FF,#087BFF);border-radius:999px;"></div></div>
-              </div>
+              </div>` : '';
+          const cardHtml = `
+            <div class="ai-card" style="margin:14px 0;padding:4px 0;">
+              ${progressHtml}
               <div class="ai-title" style="color:#19C9FF;font-weight:700;font-size:16px;margin-bottom:8px;">🔧 ${title}</div>
               <div class="ai-instr" style="color:#F5F8FF;line-height:1.75;font-size:15px;">${instr.replace(/\n/g, '<br>')}</div>
               <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;">

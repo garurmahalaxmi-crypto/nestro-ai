@@ -165,9 +165,9 @@ class DiagnosticAgent:
         for s in state.diagnostic_steps:
             history_summary.append(f"Step {s.step_number} ({s.title}): User observed -> {s.user_result}")
 
-        # Format full chat history (up to last 16 messages) for ChatGPT-style memory
+        # Format sliding window chat history (last 8 messages)
         convo_lines = []
-        for msg in (state.chat_history or [])[-16:]:
+        for msg in (state.chat_history or [])[-8:]:
             role = "User" if msg.get("role") == "user" else "Assistant"
             clean_text = re.sub(r'<[^>]+>', ' ', msg.get("content", ""))
             clean_text = re.sub(r'\s+', ' ', clean_text).strip()
@@ -206,6 +206,18 @@ class DiagnosticAgent:
                 ),
                 expected_outcome="User describes a home appliance issue.",
                 observation_prompt="Which home appliance or electronic device needs help?",
+                risk_level="Low"
+            )
+
+        # Intent & Reset Trigger (exit phrases)
+        reset_phrases = ("leave that", "another problem", "new problem", "new question", "forget that", "never mind", "change topic", "stop this")
+        if any(rp in clean_msg for rp in reset_phrases) or clean_msg == "stop":
+            return DiagnosisStep(
+                step_number=1,
+                title="Ready for Your New Question",
+                instruction="No problem! I've cleared the previous topic. What is your new question or appliance issue?",
+                expected_outcome="User shares a new topic or appliance issue.",
+                observation_prompt="What would you like help with next?",
                 risk_level="Low"
             )
 

@@ -209,8 +209,11 @@ async def submit_feedback(request: Request):
             return {"error": "Session not found."}
         prev = SESSIONS[session_id]
         import re as _re
-        prev_clean = _re.sub(r"[^\w\s]", "", (prev.raw_user_input or "").strip().lower())
-        if prev_clean in ("test", "help", "ok", "okay", "cool", "nice", "good") or _re.match(r"^(hi+|he+l+o+|he+y+)\b", prev_clean):
+        fb_lower = feedback.strip().lower()
+        is_followup = any(k in fb_lower for k in ("cost", "price", "how much", "charge", "safe", "still not", "fixed", "next step", "why", "repair it", "replace")) or fb_lower in ("yes", "no", "ok", "okay")
+        if not is_followup and len(fb_lower.split()) >= 2:
+            prev.raw_user_input = feedback
+        elif _re.match(r"^(hi+|he+l+o+|he+y+)\b", _re.sub(r"[^\w\s]", "", (prev.raw_user_input or "").strip().lower())):
             prev.raw_user_input = feedback
         state = workflow.process_step_feedback(prev, feedback)
         SESSIONS[session_id] = state

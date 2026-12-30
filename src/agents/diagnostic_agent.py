@@ -209,6 +209,23 @@ class DiagnosticAgent:
                 risk_level="Low"
             )
 
+        # Playful / Boredom Gate
+        if any(p in clean_msg for p in ("bored", "sing a song", "sing me a song", "tell me a joke", "tell a joke")):
+            return DiagnosisStep(
+                step_number=step_idx + 1,
+                title="Nestro's Quick Appliance Song!",
+                instruction=(
+                    "🎵 The screws are loose and the hinges squeak,\n"
+                    "We've got a leaky faucet dripping for a week!\n"
+                    "Grab your trusty wrench, grab a roll of tape,\n"
+                    "We're gonna get your home appliances back in shape! 🎵\n\n"
+                    "Whenever you're ready, tell me which appliance needs a fix!"
+                ),
+                expected_outcome="User smiles and shares an appliance issue if needed.",
+                observation_prompt="Need help fixing any appliance today?",
+                risk_level="Low"
+            )
+
         # Deterministic Non-Appliance Gate (blocks items like book, pen, ballpoint, car, etc.)
         non_appliance_words = (
             "book", "notebook", "pen", "ballpoint", "pencil", "eraser",
